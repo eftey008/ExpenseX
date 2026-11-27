@@ -124,13 +124,7 @@ function activeCycle(){
   var ids=Object.keys(S.cycles).sort();
   return ids.length?S.cycles[ids[ids.length-1]]:null;
 }
-function syncText(){
-  if(!DB||!UID)return 'Saved on this phone only';
-  if(S.sync==='ok')return 'Saved to your account';
-  if(S.sync==='error')return 'Could not save. Check your connection';
-  if(S.sync==='slow')return 'Cannot reach your account yet. Showing saved copy';
-  return 'Syncing…';
-}
+function syncText(){return 'Saved on this phone'}
 function homeView(c){
   if(!c){
     return '<div class="top"><div><h1>Budget</h1><div class="sync">'+esc(syncText())+'</div></div></div>'+
